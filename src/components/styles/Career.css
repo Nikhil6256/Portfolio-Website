@@ -215,3 +215,28 @@
     justify-content: left;
   }
 }
+
+/* ── Polish ─────────────────────────────────────────────────────────── */
+.career-info h3 {
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff, #8f6bd6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.career-info-box {
+  padding: 22px 26px;
+  margin-left: -26px;
+  margin-right: -26px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+.career-info-box:hover {
+  background: rgba(194, 164, 255, 0.05);
+  border-color: rgba(194, 164, 255, 0.18);
+}
+.career-info-box p {
+  color: rgba(234, 229, 236, 0.78);
+  line-height: 1.6;
+}

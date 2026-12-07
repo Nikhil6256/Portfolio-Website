@@ -8,7 +8,6 @@ import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
-import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -18,16 +17,12 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   );
 
   useEffect(() => {
-    const resizeHandler = () => {
-      setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
-    };
-    resizeHandler();
+    // Text splitting and scroll animations are (re)built by the character
+    // loader and its resize handler; here we only track the layout mode.
+    const resizeHandler = () => setIsDesktopView(window.innerWidth > 1024);
     window.addEventListener("resize", resizeHandler);
-    return () => {
-      window.removeEventListener("resize", resizeHandler);
-    };
-  }, [isDesktopView]);
+    return () => window.removeEventListener("resize", resizeHandler);
+  }, []);
 
   return (
     <div className="container-main">
@@ -42,7 +37,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
         <Career />
         <Work />
         {isDesktopView && (
-          <Suspense fallback={<div>Loading....</div>}>
+          <Suspense fallback={<div className="techstack" />}>
             <TechStack />
           </Suspense>
         )}

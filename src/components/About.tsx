@@ -6,12 +6,7 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Detail-oriented Information Technology undergraduate with strong foundations in Data Structures
-          and Algorithms. Proficient in JavaScript, C++, Python and modern web technologies with hands-on
-          experience building and deploying scalable applications. Experienced in machine learning model
-          development and API integration using FastAPI and Streamlit. Demonstrates strong problem-solving
-          ability through projects, hackathons, and continuous coding practice. Highly adaptable and driven
-          to deliver efficient, production-ready solutions.
+          I’m an engineering student passionate about <b>AI/ML and intelligent systems</b>, with a strong interest in building practical solutions using data and modern AI technologies. Alongside AI/ML, I work on <b>full-stack development</b>, building scalable and user-focused web applications. I enjoy learning new technologies, solving challenging problems, and turning ideas into real-world products.
         </p>
       </div>
     </div>

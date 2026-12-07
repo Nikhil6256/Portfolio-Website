@@ -361,3 +361,7 @@
     font-size: 18px;
   }
 }
+
+.loader-title {
+  white-space: nowrap;
+}

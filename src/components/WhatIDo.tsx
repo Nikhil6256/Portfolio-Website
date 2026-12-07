@@ -8,27 +8,23 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
+    if (!ScrollTrigger.isTouch) return;
+    // Keep the exact handler references so cleanup really removes them.
+    const cleanups = containerRef.current
+      .filter((c): c is HTMLDivElement => !!c)
+      .map((container) => {
+        const onClick = () => handleClick(container);
+        container.classList.remove("what-noTouch");
+        container.addEventListener("click", onClick);
+        return () => container.removeEventListener("click", onClick);
       });
-    }
-    return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
-      });
-    };
+    return () => cleanups.forEach((fn) => fn());
   }, []);
   return (
     <div className="whatIDO">
       <div className="what-box">
         <h2 className="title">
-          W<span className="hat-h2">HAT</span>
+          W<span className="hat-h2">HAT</span>{" "}
           <div>
             I<span className="do-h2"> DO</span>
           </div>
@@ -94,15 +90,25 @@ const WhatIDo = () => {
               </p>
               <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">LangChain</div>
+                <div className="what-tags">LangGraph</div>
+                <div className="what-tags">RAG</div>
+                <div className="what-tags">VectorDB</div>
                 <div className="what-tags">Scikit-learn</div>
+                <div className="what-tags">XGBoost</div>
+                <div className="what-tags">Random Forest</div>
+                <div className="what-tags">Deep Learning</div>
+                <div className="what-tags">Sentence-BERT</div>
+                <div className="what-tags">PCA</div>
+                <div className="what-tags">OpenCV</div>
                 <div className="what-tags">NumPy</div>
                 <div className="what-tags">Pandas</div>
                 <div className="what-tags">Matplotlib</div>
                 <div className="what-tags">Seaborn</div>
                 <div className="what-tags">Pydantic</div>
                 <div className="what-tags">Hugging Face</div>
+                <div className="what-tags">Supervised Learning</div>
                 <div className="what-tags">DSA</div>
-                <div className="what-tags">OOP</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -134,16 +140,29 @@ const WhatIDo = () => {
               </p>
               <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">React</div>
+                <div className="what-tags">Next.js</div>
+                <div className="what-tags">Vite</div>
+                <div className="what-tags">TypeScript</div>
                 <div className="what-tags">JavaScript</div>
-                <div className="what-tags">HTML</div>
-                <div className="what-tags">CSS</div>
+                <div className="what-tags">Node.js</div>
+                <div className="what-tags">Express.js</div>
                 <div className="what-tags">FastAPI</div>
                 <div className="what-tags">Streamlit</div>
-                <div className="what-tags">C++</div>
-                <div className="what-tags">Python</div>
+                <div className="what-tags">MongoDB</div>
+                <div className="what-tags">Redis</div>
+                <div className="what-tags">REST API</div>
+                <div className="what-tags">SQL</div>
+                <div className="what-tags">Tailwind CSS</div>
+                <div className="what-tags">HTML/CSS</div>
+                <div className="what-tags">Docker</div>
+                <div className="what-tags">Linux</div>
                 <div className="what-tags">Git</div>
                 <div className="what-tags">GitHub</div>
-                <div className="what-tags">n8n</div>
+                <div className="what-tags">C++</div>
+                <div className="what-tags">Python</div>
+                <div className="what-tags">OOP</div>
+                <div className="what-tags">System Design</div>
               </div>
               <div className="what-arrow"></div>
             </div>

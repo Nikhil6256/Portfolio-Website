@@ -29,6 +29,11 @@
   line-height: 36px;
   letter-spacing: 1px;
 }
+.about-me p b,
+.about-me p strong {
+  color: var(--accentColor);
+  font-weight: 700;
+}
 
 @media only screen and (min-width: 600px) {
   .about-section {
@@ -48,7 +53,7 @@
 @media only screen and (min-width: 1025px) {
   .about-section {
     width: var(--cWidth);
-    justify-content: right;
+    justify-content: flex-end;
     max-width: 1920px;
     height: var(--vh);
     padding: 0px;
@@ -59,10 +64,13 @@
   .about-me {
     padding: 0px;
     width: 50%;
+    max-width: 680px;
+    margin-right: 4%;
+    margin-top: -3vh;
   }
   .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
+    font-size: 1.22vw;
+    line-height: 1.9vw;
   }
 }
 @media only screen and (min-width: 1950px) {

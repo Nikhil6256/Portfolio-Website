@@ -1,12 +1,24 @@
 import * as THREE from "three";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyObject = any;
+
+let flickerInterval: ReturnType<typeof setInterval> | undefined;
+let flickerTimeline: { kill(): void } | undefined;
 
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
 ) {
-  let intensity: number = 0;
-  setInterval(() => {
+  // This function re-runs on every resize; clear what the last run started.
+  if (flickerInterval) clearInterval(flickerInterval);
+  flickerTimeline?.kill();
+  let intensity = 0;
+  flickerInterval = setInterval(() => {
     intensity = Math.random();
   }, 200);
   const tl1 = gsap.timeline({
@@ -36,10 +48,10 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
-  let screenLight: any, monitor: any;
-  character?.children.forEach((object: any) => {
+  let screenLight: AnyObject, monitor: AnyObject;
+  character?.children.forEach((object: AnyObject) => {
     if (object.name === "Plane004") {
-      object.children.forEach((child: any) => {
+      object.children.forEach((child: AnyObject) => {
         child.material.transparent = true;
         child.material.opacity = 0;
         if (child.material.name === "Material.027") {
@@ -52,7 +64,8 @@ export function setCharTimeline(
       object.material.transparent = true;
       object.material.opacity = 0;
       object.material.emissive.set("#C8BFFF");
-      gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
+      flickerTimeline = gsap.timeline({ repeat: -1, repeatRefresh: true });
+      (flickerTimeline as AnyObject).to(object.material, {
         emissiveIntensity: () => intensity * 8,
         duration: () => Math.random() * 0.6,
         delay: () => Math.random() * 0.1,
@@ -60,12 +73,13 @@ export function setCharTimeline(
       screenLight = object;
     }
   });
-  let neckBone = character?.getObjectByName("spine005");
+  const neckBone = character?.getObjectByName("spine005");
   if (window.innerWidth > 1024) {
-    if (character) {
+    if (character && neckBone && monitor && screenLight) {
       tl1
         .fromTo(character.rotation, { y: 0 }, { y: 0.7, duration: 1 }, 0)
         .to(camera.position, { z: 22 }, 0)
+        .fromTo(character.position, { x: 0 }, { x: -3.0, duration: 1 }, 0)
         .to(".landing-container", { opacity: 0, duration: 0.4 }, 0)
         .to(".landing-container", { y: "40%", duration: 0.8 }, 0)
         .fromTo(".about-me", { y: "-50%" }, { y: "0%" }, 0);
@@ -76,8 +90,9 @@ export function setCharTimeline(
           { z: 75, y: 8.4, duration: 6, delay: 2, ease: "power3.inOut" },
           0
         )
+        .to(character.position, { x: 0, duration: 3, delay: 2 }, 0)
         .to(".about-section", { y: "30%", duration: 6 }, 0)
-        .to(".about-section", { opacity: 0, delay: 3, duration: 2 }, 0)
+        .to(".about-section", { opacity: 0, delay: 1, duration: 1.5 }, 0)
         .fromTo(
           ".character-model",
           { pointerEvents: "inherit" },
@@ -85,7 +100,7 @@ export function setCharTimeline(
           0
         )
         .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0)
-        .to(neckBone!.rotation, { x: 0.6, delay: 2, duration: 3 }, 0)
+        .to(neckBone.rotation, { x: 0.6, delay: 2, duration: 3 }, 0)
         .to(monitor.material, { opacity: 1, duration: 0.8, delay: 3.2 }, 0)
         .to(screenLight.material, { opacity: 1, duration: 0.8, delay: 4.5 }, 0)
         .fromTo(
@@ -110,7 +125,7 @@ export function setCharTimeline(
       tl3
         .to(
           ".character-model",
-          { y: "-100%", duration: 4, ease: "none", delay: 1 },
+          { y: "-100%", opacity: 0, duration: 4, ease: "none", delay: 1 },
           0
         )
         .fromTo(".whatIDO", { y: 0 }, { y: "15%", duration: 2 }, 0)

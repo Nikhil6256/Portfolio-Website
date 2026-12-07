@@ -11,7 +11,7 @@ const Landing = ({ children }: PropsWithChildren) => {
             <h1>
               NIKHIL
               <br />
-              <span>CHOUDHARY</span>
+              <span className="landing-surname">CHOUDHARY</span>
             </h1>
           </div>
           <div className="landing-info">
@@ -24,6 +24,10 @@ const Landing = ({ children }: PropsWithChildren) => {
               <div className="landing-h2-info">ML Engineer</div>
               <div className="landing-h2-info-1">Developer</div>
             </h2>
+          </div>
+          <div className="scroll-hint" aria-hidden="true">
+            <div className="scroll-hint-mouse"></div>
+            SCROLL
           </div>
         </div>
         {children}

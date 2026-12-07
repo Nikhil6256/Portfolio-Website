@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, MouseEvent } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
@@ -6,42 +6,52 @@ import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Native smooth scroll helper — replaces ScrollSmoother
-export const scrollTo = (selector: string) => {
+const smoothScrollTo = (selector: string) => {
   const target = document.querySelector(selector);
-  if (target) {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
 };
+
+const links = [
+  { label: "ABOUT", href: "#about" },
+  { label: "WORK", href: "#work" },
+  { label: "CONTACT", href: "#contact" },
+];
 
 const Navbar = () => {
   useEffect(() => {
-    // Scroll to top on load
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo({ top: 0, behavior: "instant" });
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let anchor = e.currentTarget as HTMLAnchorElement;
-          let section = anchor.getAttribute("data-href");
-          if (section) scrollTo(section);
-        }
-      });
-    });
-
-    window.addEventListener("resize", () => {
-      ScrollTrigger.refresh(true);
-    });
+    let timer: ReturnType<typeof setTimeout>;
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => ScrollTrigger.refresh(true), 200);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
+
+  const onLinkClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    smoothScrollTo(href);
+  };
 
   return (
     <>
-      <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+      <header className="header">
+        <a
+          href="#"
+          className="navbar-title"
+          data-cursor="disable"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
+          &lt;Nikhil Choudhary /&gt;
         </a>
         <a
           href="mailto:nikhilpvchoudhary@gmail.com"
@@ -50,24 +60,18 @@ const Navbar = () => {
         >
           nikhilpvchoudhary@gmail.com
         </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-        </ul>
-      </div>
+        <nav>
+          <ul>
+            {links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={(e) => onLinkClick(e, link.href)}>
+                  <HoverLinks text={link.label} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
 
       <div className="landing-circle1"></div>
       <div className="landing-circle2"></div>

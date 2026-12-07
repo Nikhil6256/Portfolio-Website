@@ -28,19 +28,6 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Programming & Aptitude Trainee</h4>
-                <h5>MyPerfectice</h5>
-              </div>
-              <h3>Jun '25</h3>
-            </div>
-            <p>
-              Strengthened problem-solving skills and core programming concepts through
-              structured training in algorithms and aptitude.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
                 <h4>Web Development Intern</h4>
                 <h5>Cybronix Pvt. Ltd.</h5>
               </div>

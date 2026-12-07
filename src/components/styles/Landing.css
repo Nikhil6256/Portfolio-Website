@@ -361,3 +361,81 @@ h2.landing-info-h2 {
     font-size: 75px;
   }
 }
+
+/* ── Polish ─────────────────────────────────────────────────────────── */
+.landing-surname,
+.landing-surname .split-char {
+  background: linear-gradient(180deg, #ffffff 10%, #b48cff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.scroll-hint {
+  position: absolute;
+  right: 0;
+  bottom: 32px;
+  z-index: 12;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: rgba(234, 229, 236, 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+.scroll-hint-mouse {
+  width: 22px;
+  height: 34px;
+  border: 2px solid rgba(234, 229, 236, 0.5);
+  border-radius: 14px;
+  position: relative;
+}
+.scroll-hint-mouse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 4px;
+  height: 7px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accentColor);
+  animation: scrollHint 1.8s ease-in-out infinite;
+}
+@keyframes scrollHint {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+@media screen and (min-width: 1025px) {
+  .scroll-hint {
+    display: flex;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .landing-intro {
+    right: 73%;
+  }
+  .landing-info {
+    left: 72%;
+  }
+}
+/* Split chars are inline-blocks, so without this a word can break mid-way. */
+.landing-intro h1,
+.landing-h2-1,
+.landing-h2-2,
+.landing-h2-info,
+.landing-h2-info-1 {
+  white-space: nowrap;
+}

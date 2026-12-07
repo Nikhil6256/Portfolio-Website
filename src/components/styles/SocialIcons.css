@@ -41,7 +41,37 @@
   display: flex;
   font-size: 23px;
   will-change: left, top;
-  transition: transform 0.3s ease-out;
+  transition: transform 0.3s ease-out, color 0.3s ease;
+}
+.social-icons span.resume-span {
+  width: auto;
+  height: 50px;
+  display: flex;
+  align-items: center;
+}
+.social-icons a.resume-link {
+  position: relative;
+  left: 0;
+  top: 0;
+  transform: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  background: rgba(194, 164, 255, 0.1);
+  border: 1px solid var(--accentColor);
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  box-shadow: 0 0 10px rgba(194, 164, 255, 0.15);
+  transition: all 0.3s ease;
+}
+.social-icons a.resume-link:hover {
+  color: #0b080c;
+  background: var(--accentColor);
+  box-shadow: 0 0 18px rgba(194, 164, 255, 0.6);
+  transform: translateY(-2px);
 }
 .resume-button {
   position: absolute;

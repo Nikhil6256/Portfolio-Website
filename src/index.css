@@ -7,7 +7,7 @@
   font-style: normal;
   line-height: 1.5;
   scroll-behavior: auto;
-  color-scheme: light dark;
+  color-scheme: dark;
   color: #eae5ec;
   background-color: var(--backgroundColor);
 
@@ -120,5 +120,56 @@ body {
 @media screen and (max-width: 900px) {
   .techstack h2 {
     font-size: 40px;
+  }
+}
+
+/* ── Polish ─────────────────────────────────────────────────────────── */
+/* Let visitors copy real content (email, phone, text) while keeping the
+   decorative UI non-selectable. */
+p,
+.para,
+.contact-box a,
+.navbar-connect,
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+::selection {
+  background: rgba(194, 164, 255, 0.35);
+  color: #fff;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #3a2d52 transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#7f40ff, #3a2d52);
+  border-radius: 8px;
+}
+.techstack h2 span {
+  color: var(--accentColor);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }

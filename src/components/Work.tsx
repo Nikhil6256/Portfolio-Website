@@ -4,49 +4,54 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const Work = () => {
   useGSAP(() => {
-  let translateX: number = 0;
+    // Distance the cards must travel so the last one ends inside the viewport.
+    // Computed lazily so it is re-measured on every ScrollTrigger refresh (resize).
+    const getTranslateX = () => {
+      const boxes = document.getElementsByClassName("work-box");
+      const container = document.querySelector(".work-container");
+      if (!boxes.length || !container) return 0;
+      const rectLeft = container.getBoundingClientRect().left;
+      const boxWidth = boxes[0].getBoundingClientRect().width;
+      const parentWidth = boxes[0].parentElement!.getBoundingClientRect().width;
+      const padding = parseInt(window.getComputedStyle(boxes[0]).padding) / 2;
+      return Math.max(0, boxWidth * boxes.length - (rectLeft + parentWidth) + padding);
+    };
 
-  function setTranslateX() {
-    const box = document.getElementsByClassName("work-box");
-    const rectLeft = document
-      .querySelector(".work-container")!
-      .getBoundingClientRect().left;
-    const rect = box[0].getBoundingClientRect();
-    const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-    let padding: number =
-      parseInt(window.getComputedStyle(box[0]).padding) / 2;
-    translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
-  }
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".work-section",
+        start: "top top",
+        end: () => `+=${getTranslateX()}`,
+        scrub: true,
+        pin: true,
+        invalidateOnRefresh: true,
+        id: "work",
+      },
+    });
 
-  setTranslateX();
+    timeline.to(".work-flex", {
+      x: () => -getTranslateX(),
+      ease: "none",
+    });
 
-  let timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".work-section",
-      start: "top top",
-      end: `+=${translateX}`,
-      scrub: true,
-      pin: true,
-      id: "work",
-    },
-  });
-
-  timeline.to(".work-flex", {
-    x: -translateX,
-    ease: "none",
-  });
-
-  return () => {
-    timeline.kill();
-    ScrollTrigger.getById("work")?.kill();
-  };
-}, []);
+    return () => {
+      timeline.kill();
+      ScrollTrigger.getById("work")?.kill();
+    };
+  }, []);
 
   const projects = [
+    {
+      name: "Multi-Agent Research System",
+      category: "Autonomous AI Research Pipeline",
+      tools: "LangChain, Gemini, Tavily, Streamlit, BeautifulSoup, Python, LCEL Chains, Multi-agent Architecture (Search → Reader → Writer → Critic)",
+      image: "/images/multiagent-preview.webp",
+      link: "https://github.com/Nikhil6256"
+    },
     {
       name: "Insurance Cost Prediction System",
       category: "Machine Learning Web App",
@@ -81,7 +86,7 @@ const Work = () => {
             <div className="work-box" key={index}>
               <div className="work-info">
                 <div className="work-title">
-                  <h3>0{index + 1}</h3>
+                  <h3>{String(index + 1).padStart(2, "0")}</h3>
                   <div>
                     <h4>{project.name}</h4>
                     <p>{project.category}</p>
@@ -96,10 +101,10 @@ const Work = () => {
                   className="work-live-link"
                   data-cursor="disable"
                 >
-                  View Live Site ↗
+                  {project.link.includes("github.com") ? "View on GitHub ↗" : "View Live Site ↗"}
                 </a>
               </div>
-              <WorkImage image={project.image} alt={project.name} link={project.link} />
+              <WorkImage image={project.image} alt={`${project.name} preview`} link={project.link} />
             </div>
           ))}
         </div>
