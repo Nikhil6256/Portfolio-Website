@@ -162,6 +162,9 @@ const TechStack = () => {
   return (
     <div className="techstack" ref={sectionRef}>
       <h2>
+        <small className="section-eyebrow">
+          <b>05</b> Toolbox
+        </small>
         My <span>Techstack</span>
       </h2>
 

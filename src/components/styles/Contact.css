@@ -310,3 +310,69 @@ a.contact-social:hover {
     font-size: 28px;
   }
 }
+
+/* ── Colour refresh ─────────────────────────────────────────────────── */
+.contact-form-card {
+  background: linear-gradient(
+    150deg,
+    rgba(167, 139, 250, 0.08),
+    rgba(12, 12, 22, 0.95) 45%,
+    rgba(34, 211, 238, 0.06)
+  );
+  border-color: var(--surfaceBorder);
+}
+.contact-form-card::before {
+  height: 2px;
+  background: var(--brandGradient);
+  opacity: 0.8;
+}
+.contact-form-card::after {
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 65%);
+}
+.contact-form-title span {
+  background: var(--brandGradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+.contact-form-submit {
+  background: linear-gradient(90deg, #8b5cf6, #6366f1 50%, #06b6d4);
+  background-size: 200% 100%;
+  background-position: 0% 0%;
+  transition: background-position 0.5s ease, box-shadow 0.3s ease,
+    transform 0.25s ease;
+}
+.contact-form-submit:hover:not(:disabled) {
+  background: linear-gradient(90deg, #8b5cf6, #6366f1 50%, #06b6d4);
+  background-size: 200% 100%;
+  background-position: 100% 0%;
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+}
+.contact-email-highlight:hover {
+  color: var(--accent2);
+}
+.contact-flex h4 {
+  color: var(--accent2);
+  opacity: 0.85;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+a.contact-social:hover {
+  color: var(--accent2);
+  border-color: var(--accent2);
+}
+.contact-box h2 > span {
+  background: var(--brandGradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.contact-success-icon {
+  color: var(--accent2);
+}

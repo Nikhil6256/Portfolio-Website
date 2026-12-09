@@ -18,8 +18,16 @@
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
-  --accentColor: #c2a4ff;
-  --backgroundColor: #0b080c;
+  /* Palette: violet (AI/ML) + cyan (web) with amber/pink highlights */
+  --accentColor: #a78bfa;
+  --accent2: #22d3ee;
+  --accent3: #fbbf24;
+  --accent4: #f472b6;
+  --brandGradient: linear-gradient(90deg, #a78bfa 0%, #818cf8 45%, #22d3ee 100%);
+  --surface: rgba(255, 255, 255, 0.03);
+  --surfaceBorder: rgba(255, 255, 255, 0.08);
+  --mutedText: #a1a1b5;
+  --backgroundColor: #08080f;
   --vh: 100vh;
   --vh: 100svh;
 }
@@ -136,7 +144,7 @@ textarea {
   -webkit-user-select: text;
 }
 ::selection {
-  background: rgba(194, 164, 255, 0.35);
+  background: rgba(34, 211, 238, 0.35);
   color: #fff;
 }
 a:focus-visible,
@@ -158,11 +166,62 @@ html {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#7f40ff, #3a2d52);
+  background: linear-gradient(#a78bfa, #22d3ee);
   border-radius: 8px;
 }
 .techstack h2 span {
-  color: var(--accentColor);
+  background: var(--brandGradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gradient text helper */
+.text-gradient {
+  background: var(--brandGradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Small label above each section heading: "— 02  Experience" */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--mutedText);
+  margin: 0 0 18px;
+}
+.section-eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brandGradient);
+}
+.section-eyebrow b {
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+/* Reusable chip */
+.chip {
+  --chip: var(--accentColor);
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 11px;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--chip) 85%, white);
+  background: color-mix(in srgb, var(--chip) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chip) 35%, transparent);
+  white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -172,4 +231,13 @@ html {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
+}
+.techstack h2 .section-eyebrow {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.techstack {
+  margin-top: 200px;
 }

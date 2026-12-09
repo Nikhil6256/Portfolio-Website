@@ -40,6 +40,9 @@ const Contact = () => {
       <div className="contact-container">
         {/* Modern Contact Form Card */}
         <div className="contact-form-card">
+          <p className="section-eyebrow">
+            <b>06</b> Get in touch
+          </p>
           <h2 className="contact-form-title">
             Let's build something <span>together</span>
           </h2>

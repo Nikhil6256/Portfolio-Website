@@ -465,3 +465,48 @@
     margin-left: 240px;
   }
 }
+
+/* ── Colour refresh: violet for ML, cyan for web ────────────────────── */
+.what-box-in .what-content:nth-child(2) {
+  --wc: var(--accentColor);
+}
+.what-box-in .what-content:nth-child(3) {
+  --wc: var(--accent2);
+}
+.what-content h3 {
+  background: linear-gradient(90deg, #ffffff, var(--wc, #fff));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.what-content h4 {
+  color: var(--wc);
+  opacity: 0.85;
+}
+.what-noTouch:hover,
+.what-content-active {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--wc) 18%, rgba(11, 8, 16, 0.92)),
+    rgba(8, 8, 15, 0.94)
+  );
+}
+.what-tags {
+  color: color-mix(in srgb, var(--wc) 80%, white);
+  background-color: color-mix(in srgb, var(--wc) 12%, transparent);
+  border-color: color-mix(in srgb, var(--wc) 32%, transparent);
+}
+.what-tags:hover {
+  background-color: color-mix(in srgb, var(--wc) 28%, transparent);
+  border-color: var(--wc);
+}
+.what-content:hover .what-arrow {
+  border-color: var(--wc);
+}
+/* The title is split into per-char spans, so each char needs the gradient. */
+.do-h2 .split-char {
+  background: var(--brandGradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

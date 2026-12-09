@@ -47,43 +47,62 @@ const Work = () => {
   const projects = [
     {
       name: "Multi-Agent Research System",
-      category: "Autonomous AI Research Pipeline",
-      tools: "LangChain, Gemini, Tavily, Streamlit, BeautifulSoup, Python, LCEL Chains, Multi-agent Architecture (Search → Reader → Writer → Critic)",
+      category: "Autonomous AI research pipeline",
+      description:
+        "Search → Reader → Writer → Critic agents that browse the live web and return a structured, self-scored research report.",
+      tools: ["LangChain", "Gemini", "LCEL", "Tavily", "BeautifulSoup", "Streamlit"],
       image: "/images/multiagent-preview.webp",
-      link: "https://github.com/Nikhil6256"
+      link: "https://github.com/Nikhil6256",
+      color: "var(--accentColor)",
     },
     {
-      name: "Insurance Cost Prediction System",
-      category: "Machine Learning Web App",
-      tools: "FastAPI, Streamlit, Scikit-learn, Python",
+      name: "Insurance Premium Predictor",
+      category: "Machine learning web app",
+      description:
+        "Random Forest model that sorts users into premium tiers with class probabilities, served through FastAPI and Streamlit.",
+      tools: ["Scikit-learn", "Random Forest", "FastAPI", "Pydantic", "Streamlit"],
       image: "/images/insurance-preview.webp",
-      link: "https://insurance-predictor-vnyn48uakqkpda9fxccm5z.streamlit.app/#insurance-premium-category-predictor"
+      link: "https://insurance-predictor-vnyn48uakqkpda9fxccm5z.streamlit.app/#insurance-premium-category-predictor",
+      color: "var(--accent2)",
     },
     {
-      name: "Chemical Product E-commerce",
-      category: "E-commerce Website",
-      tools: "Web Development, Responsive Design",
+      name: "Chemical Products E-commerce",
+      category: "E-commerce website",
+      description:
+        "Responsive storefront and product catalogue for a building-chemicals supplier.",
+      tools: ["Web Development", "Responsive Design"],
       image: "/images/chemical-preview.webp",
-      link: "https://vbjbuildingchemicals.com/"
+      link: "https://vbjbuildingchemicals.com/",
+      color: "var(--accent3)",
     },
     {
-      name: "Social Media Agency",
-      category: "Agency Website",
-      tools: "React, CSS Animations, GSAP, Responsive Design, Multi-page Layout, SEO Optimization, Contact Form Integration",
+      name: "Social Media Agency Website",
+      category: "Full-stack agency site",
+      description:
+        "Multi-service marketing site with an Express + MongoDB lead pipeline and real-time email alerts via Nodemailer.",
+      tools: ["React", "Tailwind CSS", "Framer Motion", "Node.js", "MongoDB", "Nodemailer"],
       image: "/images/agency-preview.webp",
-      link: "https://www.cybronixprojects.com/"
-    }
+      link: "https://www.cybronixprojects.com/",
+      color: "var(--accent4)",
+    },
   ];
 
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
+        <p className="section-eyebrow">
+          <b>03</b> Selected projects
+        </p>
         <h2>
           My <span>Work</span>
         </h2>
         <div className="work-flex">
           {projects.map((project, index) => (
-            <div className="work-box" key={index}>
+            <div
+              className="work-box"
+              key={project.name}
+              style={{ "--pc": project.color } as React.CSSProperties}
+            >
               <div className="work-info">
                 <div className="work-title">
                   <h3>{String(index + 1).padStart(2, "0")}</h3>
@@ -92,8 +111,14 @@ const Work = () => {
                     <p>{project.category}</p>
                   </div>
                 </div>
-                <h4>Tools and features</h4>
-                <p>{project.tools}</p>
+                <p className="work-desc">{project.description}</p>
+                <div className="work-tools">
+                  {project.tools.map((tool) => (
+                    <span className="chip" key={tool}>
+                      {tool}
+                    </span>
+                  ))}
+                </div>
                 <a
                   href={project.link}
                   target="_blank"
@@ -101,7 +126,7 @@ const Work = () => {
                   className="work-live-link"
                   data-cursor="disable"
                 >
-                  {project.link.includes("github.com") ? "View on GitHub ↗" : "View Live Site ↗"}
+                  {project.link.includes("github.com") ? "View on GitHub ↗" : "View live site ↗"}
                 </a>
               </div>
               <WorkImage image={project.image} alt={`${project.name} preview`} link={project.link} />

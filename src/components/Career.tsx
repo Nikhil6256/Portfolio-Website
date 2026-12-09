@@ -1,9 +1,63 @@
 import "./styles/Career.css";
 
+type Role = {
+  title: string;
+  org: string;
+  type: "Internship" | "Fellowship";
+  start: string;
+  range: string;
+  summary: string;
+  current?: boolean;
+};
+
+// Oldest first: the timeline grows downward to the glowing "now" dot.
+const roles: Role[] = [
+  {
+    title: "Web Development Intern",
+    org: "Innfokidaa Solutions Pvt. Ltd.",
+    type: "Internship",
+    start: "Jun '25",
+    range: "June 2025",
+    summary:
+      "Learned web development fundamentals and worked on live mini-projects, gaining foundational experience in full-stack development workflows.",
+  },
+  {
+    title: "Web Development Intern",
+    org: "Cybronix Projects Pvt. Ltd.",
+    type: "Internship",
+    start: "Feb '26",
+    range: "Feb 2026 – May 2026",
+    summary:
+      "Shipped secure REST APIs (JWT/OAuth, CRUD, validation middleware) for 5 client projects in Node.js and Express, and cut API response times by 25% with MongoDB query tuning and Redis caching.",
+  },
+  {
+    title: "Automation Engineer Intern",
+    org: "IIIT Bhagalpur",
+    type: "Internship",
+    start: "Jun '26",
+    range: "June 2026 – July 2026",
+    summary:
+      "Raised ML prediction accuracy to 92% with XGBoost and Random Forest, and built a LangChain RAG pipeline over 5,000 documents that cut retrieval time by 35%.",
+  },
+  {
+    title: "Young CXO Fellow",
+    org: "Walchand College of Engineering",
+    type: "Fellowship",
+    start: "Jul '26",
+    range: "July 2026 – Present",
+    summary:
+      "One of 30 students selected for a 9-month leadership fellowship with 1:1 mentorship from CXO-level alumni and leadership workshops.",
+    current: true,
+  },
+];
+
 const Career = () => {
   return (
     <div className="career-section section-container">
       <div className="career-container">
+        <p className="section-eyebrow">
+          <b>02</b> Experience
+        </p>
         <h2>
           My career <span>&</span>
           <br /> experience
@@ -12,46 +66,28 @@ const Career = () => {
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Web Development Intern</h4>
-                <h5>Innfokidaa Solutions Pvt. Ltd.</h5>
+          {roles.map((role) => (
+            <div className="career-info-box" key={role.org + role.start}>
+              <div className="career-info-in">
+                <div className="career-role">
+                  <span
+                    className={`chip career-badge ${
+                      role.type === "Fellowship" ? "career-badge-fellow" : ""
+                    }`}
+                  >
+                    {role.current && <i className="career-live" />}
+                    {role.current ? "Current · " : ""}
+                    {role.type}
+                  </span>
+                  <h4>{role.title}</h4>
+                  <h5>{role.org}</h5>
+                  <span className="career-range">{role.range}</span>
+                </div>
+                <h3>{role.start}</h3>
               </div>
-              <h3>Jun '25</h3>
+              <p>{role.summary}</p>
             </div>
-            <p>
-              Learned web development fundamentals and worked on live mini-projects,
-              gaining foundational experience in full-stack development workflows.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Web Development Intern</h4>
-                <h5>Cybronix Pvt. Ltd.</h5>
-              </div>
-              <h3>Mar '26</h3>
-            </div>
-            <p>
-              Gained hands-on experience in full-stack web development in an office environment.
-              Built and contributed to real-world client projects.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Automation Intern</h4>
-                <h5>IIIT Bhagalpur</h5>
-              </div>
-              <h3>Jun '26</h3>
-            </div>
-            <p>
-              Gained practical exposure to automation engineering through hands-on work with
-              workflow automation tools and scripting techniques. Applied automation principles
-              to streamline processes and improve operational efficiency in a research-driven environment.
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </div>

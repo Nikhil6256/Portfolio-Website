@@ -439,3 +439,37 @@ h2.landing-info-h2 {
 .landing-h2-info-1 {
   white-space: nowrap;
 }
+
+/* ── Colour refresh ─────────────────────────────────────────────────── */
+/* Ambient glows: violet top-left, cyan right (was a single pink). */
+.landing-circle1 {
+  background-color: #8b5cf6;
+  box-shadow: inset -50px 40px 50px rgba(34, 211, 238, 0.55);
+}
+.landing-circle2 {
+  background-color: #22d3ee;
+  box-shadow: inset -50px 40px 50px rgba(139, 92, 246, 0.7);
+  opacity: 0.85;
+}
+/* Backlight behind the character. */
+.character-rim {
+  background-color: #8b5cf6;
+  box-shadow: inset 66px 35px 85px 0px rgba(34, 211, 238, 0.55);
+}
+.landing-intro h2,
+.landing-info h3 {
+  color: var(--accent2);
+}
+h2.landing-info-h2 {
+  color: var(--accentColor);
+}
+.landing-surname,
+.landing-surname .split-char {
+  background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 55%, #a78bfa 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.scroll-hint-mouse::after {
+  background: var(--accent2);
+}

@@ -131,3 +131,20 @@ div.resume-button span {
     margin-top: -1.5px;
   }
 }
+
+/* ── Colour refresh ─────────────────────────────────────────────────── */
+.social-icons a.resume-link {
+  color: #ffffff;
+  border: 1px solid transparent;
+  background: linear-gradient(#0d0d18, #0d0d18) padding-box,
+    var(--brandGradient) border-box;
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.25);
+}
+.social-icons a.resume-link:hover {
+  color: #08080f;
+  background: var(--brandGradient) padding-box, var(--brandGradient) border-box;
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.45);
+}
+.social-icons span:not(.resume-span) a:hover {
+  color: var(--accent2);
+}

@@ -26,3 +26,9 @@
     max-width: var(--cWidth);
   }
 }
+/* Leave room for the fixed social icons / resume button on the left. */
+@media only screen and (min-width: 1025px) {
+  .section-container {
+    max-width: calc(100% - 240px);
+  }
+}

@@ -240,3 +240,109 @@
   color: rgba(234, 229, 236, 0.78);
   line-height: 1.6;
 }
+
+/* ── Colour refresh ─────────────────────────────────────────────────── */
+.career-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.career-container > .career-info {
+  align-self: stretch;
+}
+.career-section h2 {
+  margin-top: 0;
+  background: linear-gradient(180deg, #ffffff 30%, #c4b5fd 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.career-section h2 > span {
+  background: var(--brandGradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.career-timeline {
+  background-image: linear-gradient(
+    to top,
+    var(--accent2) 15%,
+    var(--accentColor) 55%,
+    transparent 95%
+  );
+}
+.career-dot {
+  background-color: var(--accent2);
+  box-shadow: 0 0 5px 2px #67e8f9, 0 0 15px 8px rgba(34, 211, 238, 0.6),
+    0 0 110px 20px rgba(34, 211, 238, 0.45);
+}
+.career-role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.career-badge {
+  --chip: var(--accent2);
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.career-badge-fellow {
+  --chip: var(--accent3);
+}
+.career-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: careerLive 1.8s ease-out infinite;
+}
+@keyframes careerLive {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(251, 191, 36, 0);
+  }
+}
+.career-info h5 {
+  color: var(--accentColor);
+  margin: 8px 0 4px;
+}
+.career-range {
+  font-size: 13px;
+  color: var(--mutedText);
+  letter-spacing: 0.3px;
+}
+.career-info h3 {
+  background: linear-gradient(180deg, #ffffff, #8b8bd6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.career-info-box:hover {
+  background: linear-gradient(
+    120deg,
+    rgba(167, 139, 250, 0.07),
+    rgba(34, 211, 238, 0.04)
+  );
+  border-color: rgba(167, 139, 250, 0.22);
+}
+/* Keep role titles to one or two lines and names in their real case. */
+.career-info h4 {
+  font-size: 26px;
+  line-height: 1.2;
+  width: auto;
+  max-width: 340px;
+}
+.career-info h5 {
+  text-transform: none;
+}
+@media only screen and (max-width: 1400px) {
+  .career-info h4 {
+    font-size: 21px;
+    max-width: 260px;
+  }
+}
