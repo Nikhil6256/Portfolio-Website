@@ -60,7 +60,9 @@ export function initialFX() {
         ease: "power3.inOut",
         stagger: 0.025,
         delay: 0.3,
-        onComplete: () => loopText(a, b),
+        onComplete: () => {
+          loopText(a, b);
+        },
       }
     );
   });

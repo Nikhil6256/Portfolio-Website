@@ -27,3 +27,5 @@ dist-ssr
 backup/
 
 .env
+# TypeScript incremental build cache
+*.tsbuildinfo
